@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const Color primaryBackground = Color(0xFF263238);
 const Color primaryDark = Color(0xFF000A12);

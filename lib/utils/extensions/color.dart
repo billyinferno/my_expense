@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension MyColorExtension on Color {
   Color darken({double amount = .1}) {
