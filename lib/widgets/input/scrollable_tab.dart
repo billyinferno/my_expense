@@ -11,6 +11,7 @@ class ScrollableTab extends StatefulWidget {
   final double leftPadding;
   final double rightPadding;
   final bool showIcon;
+  final Widget? actionWidget;
   const ScrollableTab({
     super.key,
     this.controller,
@@ -21,6 +22,7 @@ class ScrollableTab extends StatefulWidget {
     this.leftPadding = 0,
     this.rightPadding = 0,
     this.showIcon = false,
+    this.actionWidget,
   });
 
   @override
@@ -40,19 +42,43 @@ class _ScrollableTabState extends State<ScrollableTab> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _drawActionWidget() {
+    if (widget.actionWidget == null) {
+      return const SizedBox.shrink();
+    }
+
     return Container(
-      width: double.infinity,
-      margin: EdgeInsets.fromLTRB(0, 0, widget.rightPadding, 0),
       decoration: BoxDecoration(
-        border: Border( 
-          right: BorderSide(
+        border: Border(
+          left: BorderSide(
             color: widget.borderColor,
             width: 1.0,
             style: BorderStyle.solid,
           )
         )
+      ),
+      child: widget.actionWidget,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    BoxBorder? containerBorder;
+    if (widget.actionWidget == null) {
+      containerBorder = Border( 
+        right: BorderSide(
+          color: widget.borderColor,
+          width: 1.0,
+          style: BorderStyle.solid,
+        )
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.fromLTRB(0, 0, widget.rightPadding, 0),
+      decoration: BoxDecoration(
+        border: containerBorder,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -110,6 +136,7 @@ class _ScrollableTabState extends State<ScrollableTab> {
               ),
             ),
           ),
+          _drawActionWidget(),
         ],
       ),
     );
