@@ -157,8 +157,18 @@ class _TransactionCalculatorState extends State<TransactionCalculator> {
                         hideSurroundingBorder: true,
                         autofocus: true,
                         theme: CalculatorThemeData(
+                          commandColor: secondaryDark,
+                          commandStyle: TextStyle(
+                            color: textColor,
+                            fontSize: 26
+                          ),
                           operatorColor: Colors.orange[600],
                           equalColor: Colors.orange[800],
+                          numColor: primaryBackground,
+                          numStyle: TextStyle(
+                            color: textColor,
+                            fontSize: 26
+                          ),
                         ),
                         maximumDigits: 14,
                         numberFormat: Globals.fCCYnf,
