@@ -18,6 +18,8 @@ class _HomeBudgetState extends State<HomeBudget> {
   late DateTime _selectedDate;
 
   List<CurrencyModel> _currencies = []; // default to blank
+  final List<String> _sortByMap = ["Name", "Amount", "Usage"];
+
   CurrencyModel? _currentCurrencies;
   late UsersMeModel _userMe;
   final ScrollController _scrollControllerCurrencies = ScrollController();
@@ -26,7 +28,11 @@ class _HomeBudgetState extends State<HomeBudget> {
   final BudgetHTTPService _budgetHTTP = BudgetHTTPService();
 
   bool _showNotInBudget = false;
+  bool _showFilter = false;
+  String _sortByFilter = "Name";
+  bool _sortByAscending = true;
   List<BudgetModel> _budgetList = [];
+  List<BudgetModel> _sortedBudgetList = [];
   late Future<bool> _getData;
 
   @override
@@ -97,6 +103,18 @@ class _HomeBudgetState extends State<HomeBudget> {
         onActionPress: () {
           Navigator.pushNamed(context, '/budget/list', arguments: _currentCurrencies!.id);
         },
+        actionWidget: [
+          IconButton(
+            onPressed: () {
+              setState(() {
+                _showFilter = !_showFilter;
+              });
+            },
+            icon: Icon(
+              MyIonicons(MyIoniconsData.funnel).data,
+            ),
+          ),
+        ],
       ),
       body: FutureBuilder(
         future: _getData,
@@ -155,6 +173,7 @@ class _HomeBudgetState extends State<HomeBudget> {
       return Consumer<HomeProvider>(
         builder: (context, homeProvider, child) {
           _budgetList = homeProvider.budgetList;
+          _sortBudgetList();
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
@@ -270,6 +289,171 @@ class _HomeBudgetState extends State<HomeBudget> {
                         ),
                       ),
                     ),
+                    Visibility(
+                      visible: _showFilter,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 100,
+                            child: GestureDetector(
+                              onTap: () {
+                                showModalBottomSheet<void>(context: context, builder: (BuildContext context) {
+                                  return MyBottomSheet(
+                                    context: context,
+                                    title: "Sort By",
+                                    screenRatio: 0.35,
+                                    child: ListView.builder(
+                                      physics: const AlwaysScrollableScrollPhysics(),
+                                      controller: _scrollControllerCurrencies,
+                                      itemCount: _sortByMap.length,
+                                      itemBuilder: (BuildContext context, int index) {
+                                        return SimpleItem(
+                                          color: accentColors[6],
+                                          title: _sortByMap[index],
+                                          isSelected: (_sortByFilter == _sortByMap[index]),
+                                          onTap: (() {
+                                            setState(() {
+                                              _sortByFilter = _sortByMap[index];
+                                            });
+                                            Navigator.pop(context);
+                                          }),
+                                          icon: FittedBox(
+                                            fit: BoxFit.contain,
+                                            child: Text(_sortByMap[index]),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  );
+                                });
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: primaryLight,
+                                    width: 1.0,
+                                    style: BorderStyle.solid,
+                                  ),
+                                  borderRadius: BorderRadius.circular(5)
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: <Widget>[
+                                    Container(
+                                      padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+                                      color: secondaryBackground,
+                                      child: Text(
+                                        "Sort By",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 5,),
+                                    Expanded(
+                                      child: Text(
+                                        _sortByFilter,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                    Icon(
+                                      MyIonicons(MyIoniconsData.chevron_down).data,
+                                      size: 12,
+                                    ),
+                                    const SizedBox(width: 5,),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 5,),
+                          Expanded(
+                            flex: 60,
+                            child: GestureDetector(
+                              onTap: () {
+                                showModalBottomSheet<void>(context: context, builder: (BuildContext context) {
+                                  return MyBottomSheet(
+                                    context: context,
+                                    title: "Sort As",
+                                    screenRatio: 0.35,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: <Widget>[
+                                        SimpleItem(
+                                          color: accentColors[6],
+                                          title: "Ascending",
+                                          isSelected: (_sortByAscending == true),
+                                          onTap: (() {
+                                            setState(() {
+                                              _sortByAscending = true;
+                                            });
+                                            Navigator.pop(context);
+                                          }),
+                                          icon: FittedBox(
+                                            fit: BoxFit.contain,
+                                            child: Text("Ascending"),
+                                          ),
+                                        ),
+                                        SimpleItem(
+                                          color: accentColors[6],
+                                          title: "Descending",
+                                          isSelected: (_sortByAscending == false),
+                                          onTap: (() {
+                                            setState(() {
+                                              _sortByAscending = false;
+                                            });
+                                            Navigator.pop(context);
+                                          }),
+                                          icon: FittedBox(
+                                            fit: BoxFit.contain,
+                                            child: Text("Descending"),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: primaryLight,
+                                    width: 1.0,
+                                    style: BorderStyle.solid,
+                                  ),
+                                  borderRadius: BorderRadius.circular(5)
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: <Widget>[
+                                    Expanded(
+                                      child: Text(
+                                        (_sortByAscending ? "Ascending" : "Descending"),
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                    Icon(
+                                      MyIonicons(MyIoniconsData.chevron_down).data,
+                                      size: 12,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: 10,),
                     GestureDetector(
                       onTap: (() {
@@ -323,16 +507,16 @@ class _HomeBudgetState extends State<HomeBudget> {
                   child: ListView.builder(
                     controller: _scrollControllerBudgetList,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: _budgetList.length + 1,
+                    itemCount: _sortedBudgetList.length + 1,
                     itemBuilder: ((BuildContext context, int index) {
-                      if (index < _budgetList.length) {
+                      if (index < _sortedBudgetList.length) {
                         // create budget transaction arguments that can be passed to other pages
                         BudgetTransactionArgs args = BudgetTransactionArgs(
-                          categoryid: _budgetList[index].category.id,
-                          categoryName: _budgetList[index].category.name,
-                          currencySymbol: _budgetList[index].currency.symbol,
-                          budgetAmount: _budgetList[index].amount,
-                          budgetUsed: _budgetList[index].used,
+                          categoryid: _sortedBudgetList[index].category.id,
+                          categoryName: _sortedBudgetList[index].category.name,
+                          currencySymbol: _sortedBudgetList[index].currency.symbol,
+                          budgetAmount: _sortedBudgetList[index].amount,
+                          budgetUsed: _sortedBudgetList[index].used,
                           selectedDate: _selectedDate,
                           currencyId: _currentCurrencies!.id,
                         );
@@ -340,14 +524,14 @@ class _HomeBudgetState extends State<HomeBudget> {
                         // check whether we will show not in budget or not?
                         if (!_showNotInBudget) {
                           // check current budget, whether this is in or out
-                          if (_budgetList[index].status.toLowerCase() != "in") {
+                          if (_sortedBudgetList[index].status.toLowerCase() != "in") {
                             // return empty widget
                             return const SizedBox();
                           }
                         }
 
                         return Slidable(
-                          key: Key(_budgetList[index].category.name),
+                          key: Key(_sortedBudgetList[index].category.name),
                           endActionPane: ActionPane(
                             motion: const DrawerMotion(),
                             extentRatio: 0.2,
@@ -370,14 +554,14 @@ class _HomeBudgetState extends State<HomeBudget> {
                               color: Colors.transparent,
                               padding: const EdgeInsets.all(10),
                               child: BudgetBar(
-                                icon: IconColorList.getExpenseIcon(_budgetList[index].category.name),
-                                iconColor: IconColorList.getExpenseColor(_budgetList[index].category.name),
-                                title: _budgetList[index].category.name,
-                                subTitle: "${_budgetList[index].totalTransaction} transaction${_budgetList[index].totalTransaction > 1 ? 's' : ''}",
-                                symbol: _budgetList[index].currency.symbol,
-                                budgetUsed: _budgetList[index].used,
-                                budgetTotal: _budgetList[index].amount,
-                                type: _budgetList[index].status,
+                                icon: IconColorList.getExpenseIcon(_sortedBudgetList[index].category.name),
+                                iconColor: IconColorList.getExpenseColor(_sortedBudgetList[index].category.name),
+                                title: _sortedBudgetList[index].category.name,
+                                subTitle: "${_sortedBudgetList[index].totalTransaction} transaction${_sortedBudgetList[index].totalTransaction > 1 ? 's' : ''}",
+                                symbol: _sortedBudgetList[index].currency.symbol,
+                                budgetUsed: _sortedBudgetList[index].used,
+                                budgetTotal: _sortedBudgetList[index].amount,
+                                type: _sortedBudgetList[index].status,
                               ),
                             ),
                           ),
@@ -477,5 +661,22 @@ class _HomeBudgetState extends State<HomeBudget> {
 
     // if all good return true
     return true;
+  }
+
+  void _sortBudgetList() {
+    _sortedBudgetList = _budgetList;
+    if (_sortByFilter == "Amount") {
+      _sortedBudgetList.sort((a, b) => a.used.compareTo(b.used),);
+    }
+    else if (_sortByFilter == "Usage") {
+      _sortedBudgetList.sort((a, b) => (a.used/a.amount).compareTo(b.used/b.amount),);
+    }
+    else {
+      _sortedBudgetList.sort((a, b) => a.category.name.compareTo(b.category.name),);
+    }
+
+    if (!_sortByAscending) {
+      _sortedBudgetList = _sortedBudgetList.reversed.toList();
+    }
   }
 }

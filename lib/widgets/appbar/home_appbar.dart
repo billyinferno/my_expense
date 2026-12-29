@@ -8,6 +8,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onUserPress;
   final VoidCallback onActionPress;
   final VoidCallback? onAdditionalActionPress;
+  final List<Widget>? actionWidget;
 
   const HomeAppBar({
     super.key,
@@ -17,7 +18,18 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.onUserPress,
     required this.onActionPress,
     this.onAdditionalActionPress,
+    this.actionWidget,
   });
+
+  List<Widget> _actionWidget() {
+    if (actionWidget != null) {
+      if (actionWidget!.isNotEmpty) {
+        return actionWidget!;
+      }
+    }
+
+    return [const SizedBox.shrink()];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +43,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       title: title,
       actions: <Widget>[
+        ..._actionWidget(),
         (
           onAdditionalActionPress == null || onAdditionalActionPress == null ?
           const SizedBox.shrink() :
