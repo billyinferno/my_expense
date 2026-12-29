@@ -2,6 +2,7 @@ import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_expense/_index.g.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class StatsFilterPage extends StatefulWidget {
   const StatsFilterPage({super.key});
@@ -290,25 +291,27 @@ class _StatsFilterPageState extends State<StatsFilterPage> {
                         Visibility(
                           visible: (_searchType.toLowerCase() != 'any'),
                           child: Expanded(
-                            child: TextFormField(
-                              controller: _nameController,
-                              enabled: (_searchType.toLowerCase() == "any" ? false : true),
-                              enableSuggestions: false,
-                              keyboardType: TextInputType.name,
-                              textAlign: TextAlign.right,
-                              cursorColor: primaryLight,
-                              decoration: const InputDecoration(
-                                hintText: "Transaction name",
-                                hintStyle: TextStyle(
-                                  color: primaryLight,
+                            child: PointerInterceptor(
+                              child: TextFormField(
+                                controller: _nameController,
+                                enabled: (_searchType.toLowerCase() == "any" ? false : true),
+                                enableSuggestions: false,
+                                keyboardType: TextInputType.name,
+                                textAlign: TextAlign.right,
+                                cursorColor: primaryLight,
+                                decoration: const InputDecoration(
+                                  hintText: "Transaction name",
+                                  hintStyle: TextStyle(
+                                    color: primaryLight,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  contentPadding: EdgeInsets.zero,
+                                  isCollapsed: true,
                                 ),
-                                border: OutlineInputBorder(
-                                  borderSide: BorderSide.none,
-                                ),
-                                contentPadding: EdgeInsets.zero,
-                                isCollapsed: true,
+                                textInputAction: TextInputAction.done,
                               ),
-                              textInputAction: TextInputAction.done,
                             ),
                           ),
                         ),

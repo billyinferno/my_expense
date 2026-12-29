@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 import 'package:my_expense/_index.g.dart';
 
@@ -183,18 +184,20 @@ class _WalletEditPageState extends State<WalletEditPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      TextFormField(
-                        controller: _nameController,
-                        decoration: const InputDecoration(
-                          hintText: "Account name",
-                          hintStyle: TextStyle(
-                            color: primaryLight,
+                      PointerInterceptor(
+                        child: TextFormField(
+                          controller: _nameController,
+                          decoration: const InputDecoration(
+                            hintText: "Account name",
+                            hintStyle: TextStyle(
+                              color: primaryLight,
+                            ),
+                            border: OutlineInputBorder(
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: EdgeInsets.zero,
+                            isCollapsed: true,
                           ),
-                          border: OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                          ),
-                          contentPadding: EdgeInsets.zero,
-                          isCollapsed: true,
                         ),
                       ),
                       const SizedBox(height: 5,),
@@ -219,55 +222,57 @@ class _WalletEditPageState extends State<WalletEditPage> {
                           color: secondaryLight,
                         ),
                       ),
-                      TextFormField(
-                        controller: _amountController,
-                        textAlign: TextAlign.right,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                        decoration: const InputDecoration(
-                          hintText: "0.00",
-                          hintStyle: TextStyle(
-                            color: primaryLight,
+                      PointerInterceptor(
+                        child: TextFormField(
+                          controller: _amountController,
+                          textAlign: TextAlign.right,
+                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                          decoration: const InputDecoration(
+                            hintText: "0.00",
+                            hintStyle: TextStyle(
+                              color: primaryLight,
+                            ),
+                            border: OutlineInputBorder(
+                              borderSide: BorderSide.none,
+                            ),
+                            contentPadding: EdgeInsets.zero,
+                            isCollapsed: true,
                           ),
-                          border: OutlineInputBorder(
-                            borderSide: BorderSide.none,
+                          style: TextStyle(
+                            fontSize: _currentAmountFontSize,
+                            fontWeight: FontWeight.bold,
                           ),
-                          contentPadding: EdgeInsets.zero,
-                          isCollapsed: true,
-                        ),
-                        style: TextStyle(
-                          fontSize: _currentAmountFontSize,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(12),
-                          DecimalTextInputFormatter(decimalRange: 2),
-                        ],
-                        onChanged: (value) {
-                          // check what is the length of the text now, and
-                          // change the font size based on the length
-                          setState(() {
-                            if(value.length > 6) {
-                              // change the font size
-                              // target is 15 when 12 is filled
-                              _currentAmountFontSize = 25 - ((10/6) * (value.length - 6));
-                            }
-                            else {
-                              _currentAmountFontSize = 25;
-                            }
-      
-                            // convert the string to double
-                            if(value.isNotEmpty) {
-                              try {
-                                _currentStartBalance = double.parse(value);
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(12),
+                            DecimalTextInputFormatter(decimalRange: 2),
+                          ],
+                          onChanged: (value) {
+                            // check what is the length of the text now, and
+                            // change the font size based on the length
+                            setState(() {
+                              if(value.length > 6) {
+                                // change the font size
+                                // target is 15 when 12 is filled
+                                _currentAmountFontSize = 25 - ((10/6) * (value.length - 6));
                               }
-                              catch(e) {
-                                // if failed to parse then default this to -1
-                                // to make it invalid when save
-                                _currentStartBalance = -1;
+                              else {
+                                _currentAmountFontSize = 25;
                               }
-                            }
-                          });
-                        },
+                              
+                              // convert the string to double
+                              if(value.isNotEmpty) {
+                                try {
+                                  _currentStartBalance = double.parse(value);
+                                }
+                                catch(e) {
+                                  // if failed to parse then default this to -1
+                                  // to make it invalid when save
+                                  _currentStartBalance = -1;
+                                }
+                              }
+                            });
+                          },
+                        ),
                       ),
                     ],
                   ),
@@ -364,42 +369,44 @@ class _WalletEditPageState extends State<WalletEditPage> {
                       ),
                       const SizedBox(width: 10,),
                       Expanded(
-                        child: TextFormField(
-                          controller: _limitController,
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          decoration: InputDecoration(
-                            hintText: "No Limit",
-                            hintStyle: TextStyle(
-                              color: textColor.withValues(alpha: 0.5),
+                        child: PointerInterceptor(
+                          child: TextFormField(
+                            controller: _limitController,
+                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            decoration: InputDecoration(
+                              hintText: "No Limit",
+                              hintStyle: TextStyle(
+                                color: textColor.withValues(alpha: 0.5),
+                              ),
+                              border: const OutlineInputBorder(
+                                borderSide: BorderSide.none,
+                              ),
+                              contentPadding: EdgeInsets.zero,
+                              isCollapsed: true,
                             ),
-                            border: const OutlineInputBorder(
-                              borderSide: BorderSide.none,
-                            ),
-                            contentPadding: EdgeInsets.zero,
-                            isCollapsed: true,
-                          ),
-                          cursorColor: primaryDark,
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(12),
-                            DecimalTextInputFormatter(decimalRange: 2),
-                          ],
-                          onChanged: (value) {
-                            // convert the string to double
-                            if(value.isNotEmpty) {
-                              try {
-                                _currentLimit = double.parse(value);
+                            cursorColor: primaryDark,
+                            inputFormatters: [
+                              LengthLimitingTextInputFormatter(12),
+                              DecimalTextInputFormatter(decimalRange: 2),
+                            ],
+                            onChanged: (value) {
+                              // convert the string to double
+                              if(value.isNotEmpty) {
+                                try {
+                                  _currentLimit = double.parse(value);
+                                }
+                                catch(e) {
+                                  // if failed to parse then default this to -1
+                                  // to make it default to unlimited
+                                  _currentLimit = -1;
+                                }
                               }
-                              catch(e) {
-                                // if failed to parse then default this to -1
-                                // to make it default to unlimited
+                              else {
+                                // if value is empty, default the value into -1
                                 _currentLimit = -1;
                               }
-                            }
-                            else {
-                              // if value is empty, default the value into -1
-                              _currentLimit = -1;
-                            }
-                          },
+                            },
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10,),

@@ -3,6 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:my_expense/_index.g.dart';
 import 'package:my_expense/api/credit_card_type.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 
 class LoginPage extends StatefulWidget {
@@ -223,47 +224,49 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(
                         height: 5,
                       ),
-                      TextFormField(
-                        controller: _usernameController,
-                        focusNode: _usernameFocus,
-                        textAlignVertical: TextAlignVertical.center,
-                        cursorColor: primaryBackground,
-                        cursorErrorColor: accentColors[2],
-                        validator: ((val) {
-                          if (val!.isNotEmpty) {
-                            return null;
-                          } else {
-                            return "Please enter username";
-                          }
-                        }),
-                        onTap: (() {
-                          setState(() {
-                            FocusScope.of(context).requestFocus(_usernameFocus);
-                          });
-                        }),
-                        decoration: InputDecoration(
-                          hintText: "username",
-                          hintStyle: TextStyle(
-                            color: textColor.withValues(alpha: 0.3),
-                          ),
-                          prefixIcon: Icon(
-                            MyIonicons(MyIoniconsData.person).data,
-                            color: (_usernameFocus.hasFocus
-                                ? accentColors[6]
-                                : textColor2),
-                          ),
-                          enabledBorder: const UnderlineInputBorder(
-                            borderSide: BorderSide(
-                              color: textColor,
-                              width: 1.0,
+                      PointerInterceptor(
+                        child: TextFormField(
+                          controller: _usernameController,
+                          focusNode: _usernameFocus,
+                          textAlignVertical: TextAlignVertical.center,
+                          cursorColor: primaryBackground,
+                          cursorErrorColor: accentColors[2],
+                          validator: ((val) {
+                            if (val!.isNotEmpty) {
+                              return null;
+                            } else {
+                              return "Please enter username";
+                            }
+                          }),
+                          onTap: (() {
+                            setState(() {
+                              FocusScope.of(context).requestFocus(_usernameFocus);
+                            });
+                          }),
+                          decoration: InputDecoration(
+                            hintText: "username",
+                            hintStyle: TextStyle(
+                              color: textColor.withValues(alpha: 0.3),
                             ),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(
+                            prefixIcon: Icon(
+                              MyIonicons(MyIoniconsData.person).data,
                               color: (_usernameFocus.hasFocus
                                   ? accentColors[6]
                                   : textColor2),
-                              width: 1.0,
+                            ),
+                            enabledBorder: const UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                color: textColor,
+                                width: 1.0,
+                              ),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                color: (_usernameFocus.hasFocus
+                                    ? accentColors[6]
+                                    : textColor2),
+                                width: 1.0,
+                              ),
                             ),
                           ),
                         ),
@@ -277,61 +280,63 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(
                         height: 5,
                       ),
-                      TextFormField(
-                        controller: _passwordController,
-                        focusNode: _passwordFocus,
-                        obscureText: _isObscure,
-                        cursorColor: primaryBackground,
-                        cursorErrorColor: accentColors[2],
-                        validator: ((val) {
-                          if (val!.isNotEmpty) {
-                            if (val.length < 6) {
-                              return "Password length cannot be less than 6";
+                      PointerInterceptor(
+                        child: TextFormField(
+                          controller: _passwordController,
+                          focusNode: _passwordFocus,
+                          obscureText: _isObscure,
+                          cursorColor: primaryBackground,
+                          cursorErrorColor: accentColors[2],
+                          validator: ((val) {
+                            if (val!.isNotEmpty) {
+                              if (val.length < 6) {
+                                return "Password length cannot be less than 6";
+                              }
+                              return null;
+                            } else {
+                              return "Please enter password";
                             }
-                            return null;
-                          } else {
-                            return "Please enter password";
-                          }
-                        }),
-                        onTap: (() {
-                          setState(() {
-                            FocusScope.of(context).requestFocus(_passwordFocus);
-                          });
-                        }),
-                        decoration: InputDecoration(
-                          hintText: "password",
-                          hintStyle: TextStyle(
-                            color: textColor.withValues(alpha: 0.3),
-                          ),
-                          prefixIcon: Icon(
-                            MyIonicons(MyIoniconsData.key).data,
-                            color: (_passwordFocus.hasFocus
-                                ? accentColors[6]
-                                : textColor2),
-                          ),
-                          enabledBorder: const UnderlineInputBorder(
-                            borderSide: BorderSide(
-                              color: textColor,
-                              width: 1.0,
+                          }),
+                          onTap: (() {
+                            setState(() {
+                              FocusScope.of(context).requestFocus(_passwordFocus);
+                            });
+                          }),
+                          decoration: InputDecoration(
+                            hintText: "password",
+                            hintStyle: TextStyle(
+                              color: textColor.withValues(alpha: 0.3),
                             ),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(
+                            prefixIcon: Icon(
+                              MyIonicons(MyIoniconsData.key).data,
                               color: (_passwordFocus.hasFocus
                                   ? accentColors[6]
                                   : textColor2),
-                              width: 1.0,
                             ),
-                          ),
-                          suffix: GestureDetector(
-                            onTap: (() {
-                              setState(() {
-                                _isObscure = !_isObscure;
-                              });
-                            }),
-                            child: Icon(
-                              (_isObscure ? MyIonicons(MyIoniconsData.eye).data : MyIonicons(MyIoniconsData.eye_off).data),
-                              color: textColor,
+                            enabledBorder: const UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                color: textColor,
+                                width: 1.0,
+                              ),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(
+                                color: (_passwordFocus.hasFocus
+                                    ? accentColors[6]
+                                    : textColor2),
+                                width: 1.0,
+                              ),
+                            ),
+                            suffix: GestureDetector(
+                              onTap: (() {
+                                setState(() {
+                                  _isObscure = !_isObscure;
+                                });
+                              }),
+                              child: Icon(
+                                (_isObscure ? MyIonicons(MyIoniconsData.eye).data : MyIonicons(MyIoniconsData.eye_off).data),
+                                color: textColor,
+                              ),
                             ),
                           ),
                         ),

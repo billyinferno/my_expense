@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:my_expense/_index.g.dart';
 import 'package:my_expense/pages/transaction/transaction_calculator.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 enum TransactionInputType {
   add, edit
@@ -578,34 +579,36 @@ class _TransactionInputState extends State<TransactionInput> {
                                 ),
                                 const SizedBox(width: 10,),
                                 Expanded(
-                                  child: TextFormField(
-                                    controller: _exchangeController,
-                                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                    cursorColor: primaryLight,
-                                    decoration: const InputDecoration(
-                                      hintText: "1.00",
-                                      hintStyle: TextStyle(
-                                        color: primaryLight,
+                                  child: PointerInterceptor(
+                                    child: TextFormField(
+                                      controller: _exchangeController,
+                                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                      cursorColor: primaryLight,
+                                      decoration: const InputDecoration(
+                                        hintText: "1.00",
+                                        hintStyle: TextStyle(
+                                          color: primaryLight,
+                                        ),
+                                        border: OutlineInputBorder(
+                                          borderSide: BorderSide.none,
+                                        ),
+                                        contentPadding: EdgeInsets.zero,
+                                        isCollapsed: true,
                                       ),
-                                      border: OutlineInputBorder(
-                                        borderSide: BorderSide.none,
+                                      style: const TextStyle(
+                                        fontSize: 15,
                                       ),
-                                      contentPadding: EdgeInsets.zero,
-                                      isCollapsed: true,
+                                      inputFormatters: [
+                                        LengthLimitingTextInputFormatter(12),
+                                        DecimalTextInputFormatter(decimalRange: 11),
+                                      ],
+                                      onChanged: (value) {
+                                        setState(() {
+                                          _currentExchangeRate = (double.tryParse(value) ?? 1);
+                                          _conversionAmount = _currentAmount * _currentExchangeRate;
+                                        });
+                                      },
                                     ),
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                    ),
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(12),
-                                      DecimalTextInputFormatter(decimalRange: 11),
-                                    ],
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _currentExchangeRate = (double.tryParse(value) ?? 1);
-                                        _conversionAmount = _currentAmount * _currentExchangeRate;
-                                      });
-                                    },
                                   ),
                                 ),
                                 const SizedBox(width: 10,),
@@ -750,27 +753,29 @@ class _TransactionInputState extends State<TransactionInput> {
                           expand: _showDescription,
                           child: Container(
                             padding: const EdgeInsets.all(10),
-                            child: TextFormField(
-                              controller: _descriptionController,
-                              cursorColor: textColor.withValues(alpha: 0.6),
-                              keyboardType: TextInputType.multiline,
-                              maxLines: 8,
-                              maxLength: 250,
-                              decoration: const InputDecoration(
-                                hintText: "Input description",
-                                hintStyle: TextStyle(
-                                  color: primaryLight,
-                                ),
-                                enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: textColor,
-                                    width: 1.0,
+                            child: PointerInterceptor(
+                              child: TextFormField(
+                                controller: _descriptionController,
+                                cursorColor: textColor.withValues(alpha: 0.6),
+                                keyboardType: TextInputType.multiline,
+                                maxLines: 8,
+                                maxLength: 250,
+                                decoration: const InputDecoration(
+                                  hintText: "Input description",
+                                  hintStyle: TextStyle(
+                                    color: primaryLight,
                                   ),
-                                ),
-                                focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: textColor,
-                                    width: 1.0,
+                                  enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: textColor,
+                                      width: 1.0,
+                                    ),
+                                  ),
+                                  focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: textColor,
+                                      width: 1.0,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -1004,53 +1009,55 @@ class _TransactionInputState extends State<TransactionInput> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
-              TextFormField(
-                controller: _nameController,
-                focusNode: _nameFocus,
-                enabled: (!_isDisabled),
-                enableSuggestions: false,
-                cursorColor: textColor.withValues(alpha: 0.6),
-                keyboardType: TextInputType.name,
-                decoration: const InputDecoration(
-                  hintText: "Item name",
-                  hintStyle: TextStyle(
-                    color: primaryLight,
+              PointerInterceptor(
+                child: TextFormField(
+                  controller: _nameController,
+                  focusNode: _nameFocus,
+                  enabled: (!_isDisabled),
+                  enableSuggestions: false,
+                  cursorColor: textColor.withValues(alpha: 0.6),
+                  keyboardType: TextInputType.name,
+                  decoration: const InputDecoration(
+                    hintText: "Item name",
+                    hintStyle: TextStyle(
+                      color: primaryLight,
+                    ),
+                    border: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding: EdgeInsets.zero,
+                    isCollapsed: true,
                   ),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide.none,
-                  ),
-                  contentPadding: EdgeInsets.zero,
-                  isCollapsed: true,
-                ),
-                onChanged: ((lookup) {
-                  // generate the auto complete
-                  _filterAutoComplete(lookup);
-                }),
-                onTap: (() {
-                  _filterAutoComplete(_nameController.text);
-                }),
-                onFieldSubmitted: ((value) async {
-                  // ensure that the value got some length, before we focus
-                  // on the amount controller
-                  if(value.trim().isNotEmpty) {
-                    // check whether we already have amount or not?
-                    // if already have amount, then we don't need to show the
-                    // calculator again, as it might be user input the amount
-                    // first, then put the name later.
-                    if (_currentAmount <= 0) {
-                      // show the calculator
-                      await _showCalculator();
-                    }
-                    else {
-                      // check if name has focus or not?
-                      if (_nameFocus.hasFocus) {
-                        // unfocus from name text field
-                        _nameFocus.unfocus();
+                  onChanged: ((lookup) {
+                    // generate the auto complete
+                    _filterAutoComplete(lookup);
+                  }),
+                  onTap: (() {
+                    _filterAutoComplete(_nameController.text);
+                  }),
+                  onFieldSubmitted: ((value) async {
+                    // ensure that the value got some length, before we focus
+                    // on the amount controller
+                    if(value.trim().isNotEmpty) {
+                      // check whether we already have amount or not?
+                      // if already have amount, then we don't need to show the
+                      // calculator again, as it might be user input the amount
+                      // first, then put the name later.
+                      if (_currentAmount <= 0) {
+                        // show the calculator
+                        await _showCalculator();
+                      }
+                      else {
+                        // check if name has focus or not?
+                        if (_nameFocus.hasFocus) {
+                          // unfocus from name text field
+                          _nameFocus.unfocus();
+                        }
                       }
                     }
-                  }
-                }),
-                textInputAction: TextInputAction.done,
+                  }),
+                  textInputAction: TextInputAction.done,
+                ),
               ),
               const SizedBox(height: 5,),
               Container(
@@ -1652,35 +1659,37 @@ class _TransactionInputState extends State<TransactionInput> {
                       color: secondaryBackground,
                       borderRadius: BorderRadius.circular(25),
                     ),
-                    child: TextFormField(
-                      controller: _repeatController,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: false),
-                      cursorColor: primaryLight,
-                      decoration: const InputDecoration(
-                        hintText: "2",
-                        hintStyle: TextStyle(
-                          color: primaryLight,
+                    child: PointerInterceptor(
+                      child: TextFormField(
+                        controller: _repeatController,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: false),
+                        cursorColor: primaryLight,
+                        decoration: const InputDecoration(
+                          hintText: "2",
+                          hintStyle: TextStyle(
+                            color: primaryLight,
+                          ),
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: EdgeInsets.zero,
+                          isCollapsed: true,
                         ),
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
+                        style: const TextStyle(
+                          fontSize: 15,
                         ),
-                        contentPadding: EdgeInsets.zero,
-                        isCollapsed: true,
+                        textAlign: TextAlign.center,
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        onChanged: ((value) {
+                          setState(() {                      
+                            // convert the current times
+                            _currentRepeat = (int.tryParse(value) ?? 0);
+                            _generateListAmount();
+                          });
+                        }),
                       ),
-                      style: const TextStyle(
-                        fontSize: 15,
-                      ),
-                      textAlign: TextAlign.center,
-                      inputFormatters: [
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      onChanged: ((value) {
-                        setState(() {                      
-                          // convert the current times
-                          _currentRepeat = (int.tryParse(value) ?? 0);
-                          _generateListAmount();
-                        });
-                      }),
                     ),
                   ),
                   const SizedBox(width: 10,),
@@ -1702,35 +1711,37 @@ class _TransactionInputState extends State<TransactionInput> {
                       color: secondaryBackground,
                       borderRadius: BorderRadius.circular(25),
                     ),
-                    child: TextFormField(
-                      controller: _timesController,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: false),
-                      cursorColor: primaryLight,
-                      decoration: const InputDecoration(
-                        hintText: "1",
-                        hintStyle: TextStyle(
-                          color: primaryLight,
+                    child: PointerInterceptor(
+                      child: TextFormField(
+                        controller: _timesController,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: false),
+                        cursorColor: primaryLight,
+                        decoration: const InputDecoration(
+                          hintText: "1",
+                          hintStyle: TextStyle(
+                            color: primaryLight,
+                          ),
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: EdgeInsets.zero,
+                          isCollapsed: true,
                         ),
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide.none,
+                        style: const TextStyle(
+                          fontSize: 15,
                         ),
-                        contentPadding: EdgeInsets.zero,
-                        isCollapsed: true,
+                        textAlign: TextAlign.center,
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        onChanged: ((value) {
+                          setState(() {                      
+                            // convert the current times
+                            _currentTimes = (int.tryParse(value) ?? 0);
+                            _generateListAmount();
+                          });
+                        }),
                       ),
-                      style: const TextStyle(
-                        fontSize: 15,
-                      ),
-                      textAlign: TextAlign.center,
-                      inputFormatters: [
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      onChanged: ((value) {
-                        setState(() {                      
-                          // convert the current times
-                          _currentTimes = (int.tryParse(value) ?? 0);
-                          _generateListAmount();
-                        });
-                      }),
                     ),
                   ),
                   const SizedBox(width: 10,),

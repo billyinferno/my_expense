@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:my_expense/_index.g.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class UserChangePassword extends StatefulWidget {
   const UserChangePassword({super.key});
@@ -77,107 +78,113 @@ class _UserChangePasswordState extends State<UserChangePassword> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: <Widget>[
-                          TextFormField(
-                            controller: _currentPassword,
-                            cursorColor: primaryLight,
-                            decoration: InputDecoration(
-                              labelText: "Current Password",
-                              labelStyle: const TextStyle(
-                                color: primaryLight
-                              ),
-                              icon: Icon(MyIonicons(MyIoniconsData.lock_closed_outline).data),
-                              border: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: secondaryBackground,
-                                  width: 1.0
+                          PointerInterceptor(
+                            child: TextFormField(
+                              controller: _currentPassword,
+                              cursorColor: primaryLight,
+                              decoration: InputDecoration(
+                                labelText: "Current Password",
+                                labelStyle: const TextStyle(
+                                  color: primaryLight
                                 ),
-                              ),
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  (_showCurrentPassword
-                                    ? MyIonicons(MyIoniconsData.eye_off_outline).data
-                                    : MyIonicons(MyIoniconsData.eye_off_outline).data
+                                icon: Icon(MyIonicons(MyIoniconsData.lock_closed_outline).data),
+                                border: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: secondaryBackground,
+                                    width: 1.0
                                   ),
-                                  color: secondaryLight,
                                 ),
-                                onPressed: (() {
-                                  setState(() {
-                                    _showCurrentPassword = !_showCurrentPassword;
-                                  });
-                                }),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    (_showCurrentPassword
+                                      ? MyIonicons(MyIoniconsData.eye_off_outline).data
+                                      : MyIonicons(MyIoniconsData.eye_off_outline).data
+                                    ),
+                                    color: secondaryLight,
+                                  ),
+                                  onPressed: (() {
+                                    setState(() {
+                                      _showCurrentPassword = !_showCurrentPassword;
+                                    });
+                                  }),
+                                ),
                               ),
+                              obscureText: (!_showCurrentPassword),
                             ),
-                            obscureText: (!_showCurrentPassword),
                           ),
                           const SizedBox(
                             height: 10,
                           ),
-                          TextFormField(
-                            controller: _newPassword,
-                            cursorColor: primaryLight,
-                            decoration: InputDecoration(
-                              labelText: "New Password",
-                              labelStyle: const TextStyle(
-                                color: primaryLight
-                              ),
-                              icon: Icon(MyIonicons(MyIoniconsData.lock_closed_outline).data),
-                              border: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: secondaryBackground,
-                                  width: 1.0
+                          PointerInterceptor(
+                            child: TextFormField(
+                              controller: _newPassword,
+                              cursorColor: primaryLight,
+                              decoration: InputDecoration(
+                                labelText: "New Password",
+                                labelStyle: const TextStyle(
+                                  color: primaryLight
                                 ),
-                              ),
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  (_showNewPassword
-                                    ? MyIonicons(MyIoniconsData.eye_off_outline).data
-                                    : MyIonicons(MyIoniconsData.eye_off_outline).data
+                                icon: Icon(MyIonicons(MyIoniconsData.lock_closed_outline).data),
+                                border: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: secondaryBackground,
+                                    width: 1.0
                                   ),
-                                  color: secondaryLight,
                                 ),
-                                onPressed: (() {
-                                  setState(() {
-                                    _showNewPassword = !_showNewPassword;
-                                  });
-                                }),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    (_showNewPassword
+                                      ? MyIonicons(MyIoniconsData.eye_off_outline).data
+                                      : MyIonicons(MyIoniconsData.eye_off_outline).data
+                                    ),
+                                    color: secondaryLight,
+                                  ),
+                                  onPressed: (() {
+                                    setState(() {
+                                      _showNewPassword = !_showNewPassword;
+                                    });
+                                  }),
+                                ),
                               ),
+                              obscureText: (!_showNewPassword),
                             ),
-                            obscureText: (!_showNewPassword),
                           ),
                           const SizedBox(
                             height: 10,
                           ),
-                          TextFormField(
-                            controller: _retypeNewPassword,
-                            cursorColor: primaryLight,
-                            decoration: InputDecoration(
-                              labelText: "Retype New Password",
-                              labelStyle: const TextStyle(
-                                color: primaryLight
-                              ),
-                              icon: Icon(MyIonicons(MyIoniconsData.lock_closed_outline).data),
-                              border: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                                  color: secondaryBackground,
-                                  width: 1.0
+                          PointerInterceptor(
+                            child: TextFormField(
+                              controller: _retypeNewPassword,
+                              cursorColor: primaryLight,
+                              decoration: InputDecoration(
+                                labelText: "Retype New Password",
+                                labelStyle: const TextStyle(
+                                  color: primaryLight
                                 ),
-                              ),
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  ( _showRetypeNewPassword
-                                    ? MyIonicons(MyIoniconsData.eye_off_outline).data
-                                    : MyIonicons(MyIoniconsData.eye_off_outline).data
+                                icon: Icon(MyIonicons(MyIoniconsData.lock_closed_outline).data),
+                                border: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: secondaryBackground,
+                                    width: 1.0
                                   ),
-                                  color: secondaryLight,
                                 ),
-                                onPressed: (() {
-                                  setState(() {
-                                    _showRetypeNewPassword = !_showRetypeNewPassword;
-                                  });
-                                }),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    ( _showRetypeNewPassword
+                                      ? MyIonicons(MyIoniconsData.eye_off_outline).data
+                                      : MyIonicons(MyIoniconsData.eye_off_outline).data
+                                    ),
+                                    color: secondaryLight,
+                                  ),
+                                  onPressed: (() {
+                                    setState(() {
+                                      _showRetypeNewPassword = !_showRetypeNewPassword;
+                                    });
+                                  }),
+                                ),
                               ),
+                              obscureText: (!_showRetypeNewPassword),
                             ),
-                            obscureText: (!_showRetypeNewPassword),
                           ),
                         ],
                       ),
