@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:my_expense/_index.g.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class BudgetInput extends StatefulWidget {
   final Object? budget;
@@ -96,49 +97,51 @@ class _BudgetInputState extends State<BudgetInput> {
                 "Amount",
               ),
               const SizedBox(height: 5,),
-              TextField(
-                controller: _amountController,
-                showCursor: true,
-                textAlign: TextAlign.right,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(
-                  hintText: _budget.budgetAmount.formatCurrency(shorten: false, decimalNum: 2),
-                  hintStyle: TextStyle(
-                    color: primaryLight
+              PointerInterceptor(
+                child: TextField(
+                  controller: _amountController,
+                  showCursor: true,
+                  textAlign: TextAlign.right,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(
+                    hintText: _budget.budgetAmount.formatCurrency(shorten: false, decimalNum: 2),
+                    hintStyle: TextStyle(
+                      color: primaryLight
+                    ),
+                    contentPadding: EdgeInsets.zero,
+                    isCollapsed: true,
+                    border: UnderlineInputBorder(
+                      borderSide: BorderSide(
+                        color: primaryLight,
+                        width: 1.0,
+                        style: BorderStyle.solid,
+                      )
+                    ),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(
+                        color: textColor,
+                        width: 1.0,
+                        style: BorderStyle.solid,
+                      )
+                    ),
                   ),
-                  contentPadding: EdgeInsets.zero,
-                  isCollapsed: true,
-                  border: UnderlineInputBorder(
-                    borderSide: BorderSide(
-                      color: primaryLight,
-                      width: 1.0,
-                      style: BorderStyle.solid,
-                    )
+                  cursorColor: primaryLight,
+                  style: const TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
                   ),
-                  focusedBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(
-                      color: textColor,
-                      width: 1.0,
-                      style: BorderStyle.solid,
-                    )
-                  ),
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(12),
+                    DecimalTextInputFormatter(
+                      decimalRange: 3
+                    ),
+                  ],
+                  onChanged: ((value) {
+                    if (value.isNotEmpty) {
+                      _budgetAmount = (double.tryParse(value) ?? _budget.budgetAmount);
+                    }
+                  }),
                 ),
-                cursorColor: primaryLight,
-                style: const TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.bold,
-                ),
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(12),
-                  DecimalTextInputFormatter(
-                    decimalRange: 3
-                  ),
-                ],
-                onChanged: ((value) {
-                  if (value.isNotEmpty) {
-                    _budgetAmount = (double.tryParse(value) ?? _budget.budgetAmount);
-                  }
-                }),
               ),
               const SizedBox(height: 5,),
               Row(

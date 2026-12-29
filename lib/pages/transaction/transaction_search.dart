@@ -5,6 +5,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_expense/_index.g.dart';
 import 'package:my_expense/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 
 enum PageName { summary, all, income, expense, transfer }
@@ -1442,28 +1443,30 @@ class _TransactionSearchPageState extends State<TransactionSearchPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: <Widget>[
             Expanded(
-              child: CupertinoSearchTextField(
-                controller: _searchController,
-                style: const TextStyle(
-                  color: textColor2,
-                  fontFamily: '--apple-system'
-                ),
-                suffixIcon: Icon(MyIonicons(MyIoniconsData.close).data),
-                onSubmitted: ((_) async {
-                  await _submitSearch().then((_) {
-                    if (mounted) {
-                      // remove the focus from the text
-                      FocusScopeNode currentFocus = FocusScope.of(context);
-                      if (!currentFocus.hasPrimaryFocus) {
-                        currentFocus.unfocus();
+              child: PointerInterceptor(
+                child: CupertinoSearchTextField(
+                  controller: _searchController,
+                  style: const TextStyle(
+                    color: textColor2,
+                    fontFamily: '--apple-system'
+                  ),
+                  suffixIcon: Icon(MyIonicons(MyIoniconsData.close).data),
+                  onSubmitted: ((_) async {
+                    await _submitSearch().then((_) {
+                      if (mounted) {
+                        // remove the focus from the text
+                        FocusScopeNode currentFocus = FocusScope.of(context);
+                        if (!currentFocus.hasPrimaryFocus) {
+                          currentFocus.unfocus();
+                        }
                       }
-                    }
-                  });
-                }),
-                onSuffixTap: (() {
-                  // clear the text fields
-                  _searchController.clear();
-                }),
+                    });
+                  }),
+                  onSuffixTap: (() {
+                    // clear the text fields
+                    _searchController.clear();
+                  }),
+                ),
               ),
             ),
             const SizedBox(width: 5,),
