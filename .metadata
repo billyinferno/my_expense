@@ -4,7 +4,7 @@
 # This file should be version controlled and should not be manually edited.
 
 version:
-  revision: "7e592fef326466f8faafa664eac2912bb0b91fd5"
+  revision: "87af191112a7455b061449b773b2bff92ccdbcd0"
   channel: "beta"
 
 project_type: app
@@ -13,11 +13,26 @@ project_type: app
 migration:
   platforms:
     - platform: root
-      create_revision: 7e592fef326466f8faafa664eac2912bb0b91fd5
-      base_revision: 7e592fef326466f8faafa664eac2912bb0b91fd5
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+    - platform: android
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+    - platform: ios
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+    - platform: linux
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+    - platform: macos
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
     - platform: web
-      create_revision: 7e592fef326466f8faafa664eac2912bb0b91fd5
-      base_revision: 7e592fef326466f8faafa664eac2912bb0b91fd5
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+    - platform: windows
+      create_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
+      base_revision: 87af191112a7455b061449b773b2bff92ccdbcd0
 
   # User provided section
 
